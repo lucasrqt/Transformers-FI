@@ -49,7 +49,7 @@ def generate_dfs(results_dir) -> Tuple[pd.DataFrame, List, pd.DataFrame, pd.Data
 
     df_fi, res_fi = result_parser_utils.get_global_df(fi_folders)
 
-    per_microop = df_fi.groupby(['model', 'dataset', 'microop']).agg({
+    per_microop = df_fi.groupby(['model', 'dataset', 'microop', 'injection_type']).agg({
         'sdc': 'sum',
         'critical': 'sum',
         'total images': 'sum',
@@ -63,7 +63,7 @@ def generate_dfs(results_dir) -> Tuple[pd.DataFrame, List, pd.DataFrame, pd.Data
     per_microop['Critical SDC%'] = per_microop['critical'] / per_microop['total images'] * 100
 
     # per model
-    per_model = df_fi.groupby(['model', 'dataset']).agg({
+    per_model = df_fi.groupby(['model', 'dataset', 'injection_type']).agg({
         'sdc': 'sum',
         'critical': 'sum',
         'total images': 'sum',
@@ -162,11 +162,11 @@ def main():
     per_model.to_excel(per_model_path)
 
 
-    models = df_fi["model"].unique()
+    # models = df_fi["model"].unique()
 
-    df_per_model = result_parser_utils.get_global_df_per_model(res_fi, models)
+    # df_per_model = result_parser_utils.get_global_df_per_model(res_fi, models)
 
-    plot_crit_sdc_per_conf_bin(df_per_model, output_dir, logger)
+    # plot_crit_sdc_per_conf_bin(df_per_model, output_dir, logger)
 
 
 
